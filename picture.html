@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Love Book</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="picture-page">
+<div class="book" id="book">
+  <section class="page book-cover" aria-label="Cover: Our Pictures">
+    <div class="cover-inner">
+      <span class="cover-kicker">Happy Mothsary Bee</span>
+      <span class="cover-heart" aria-hidden="true">♥</span>
+      <h2>Our Pictures</h2>
+      <p>A little book of our favorite moments</p>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>Our Beginning</h2>
+    <div class="photo"><img src="page1.jpg" alt="Our first hangout" onerror="this.remove()"></div>
+    <p>This is where our story started a simple hangout with friends where my heart was beating so fast with nervousness, yet I had never felt so genuinely happy just being near you.</p>
+  </section>
+
+  <section class="page">
+    <h2>My Favorite Smile</h2>
+    <div class="photo"><img src="page2.jpg" alt="Our first swim together" onerror="this.remove()"></div>
+    <p>I never get tired of seeing it the memory of our very first swim together, laughing in the water without a care in the world, realizing how effortless everything feels when it’s you.</p>
+  </section>
+
+  <section class="page">
+    <h2>Our Adventures</h2>
+    <div class="photo"><img src="page3.jpg" alt="Our road trip adventures" onerror="this.remove()"></div>
+    <p>Anywhere is fun when I’m with you especially our spontaneous road trips across Luzon Datum, turning even the longest drives and simplest stops into memories I will treasure forever.</p>
+  </section>
+
+  <section class="page">
+    <h2>My Everything</h2>
+    <div class="photo"><img src="page4.jpg" alt="A favorite moment together" onerror="this.remove()"></div>
+    <p>Thank you for staying with me through every mood, every challenge, and every quiet day; I still love kissing your cheek and reminding myself how lucky I am to have you.</p>
+  </section>
+
+  <section class="page">
+    <h2>Forever Us</h2>
+    <div class="photo"><img src="page5.jpg" alt="A happy memory with us" onerror="this.remove()"></div>
+    <p>I love you, today and always even on the days when our wallets are empty, we still find a way to go out and make time, because being together is all that really matters.</p>
+  </section>
+
+  <section class="page closing-page">
+    <span class="closing-heart" aria-hidden="true">♥</span>
+    <h2>The End</h2>
+    <p>I love you so much, bee</p>
+  </section>
+
+  <button class="turn-zone turn-left" id="prev" type="button" aria-label="Turn back" title="Click the left side to go back"></button>
+  <button class="turn-zone turn-right" id="next" type="button" aria-label="Turn forward" title="Click the right side to open"></button>
+</div>
+<a class="home-button" href="home.html" aria-label="Back to Home" title="Back to Home">&larr;</a>
+<audio id="backgroundMusic" src="background.mp4" loop preload="auto"></audio>
+
+<script>
+const pages = document.querySelectorAll(".page");
+const previousButton = document.getElementById("prev");
+const nextButton = document.getElementById("next");
+let current = 0;
+pages.forEach((p, i) => p.style.zIndex = pages.length - i);
+function show() {
+  pages.forEach((p, i) => p.classList.toggle("turned", i < current));
+  previousButton.disabled = current === 0;
+  nextButton.disabled = current === pages.length - 1;
+}
+nextButton.onclick = () => {
+  current = Math.min(current + 1, pages.length - 1);
+  show();
+};
+previousButton.onclick = () => {
+  current = Math.max(current - 1, 0);
+  show();
+};
+show();
+</script>
+<script src="music.js"></script>
+</body>
+</html>

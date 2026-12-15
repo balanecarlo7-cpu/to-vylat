@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>A Little Message</title>
+</head>
+<body class="message-page">
+<main class="message-card">
+  <div class="scene">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open letter" aria-controls="letter" aria-expanded="false">
+      <div class="back-flap" aria-hidden="true"></div>
+      <article class="letter" id="letter" aria-hidden="true">
+        <span class="to-line">To: My Vylat</span>
+        <p class="message-line">Dear Bee, you're so ganda po!</p>
+        <p class="message-line">Thank you for being such a wonderful person and for always being there whenever I need you. I will forever be grateful that you walked into my life. In the beginning, I was terrified of taking another chance on love, yet I took the leap anyway and you made every bit of it worth it. Look at where we are now, building a happy life together. Thank you so much for everything.</p>
+        <p class="message-line">Happy Mothsary bee, i love you so much mwamwa.</p>
+      </article>
+      <div class="side-flap-left" aria-hidden="true"></div>
+      <div class="side-flap-right" aria-hidden="true"></div>
+      <div class="front-flap" aria-hidden="true"></div>
+    </div>
+    <div class="heart-burst" id="heartBurst" aria-hidden="true"></div>
+  </div>
+</main>
+<a class="home-button" href="home.html" aria-label="Back to Home" title="Back to Home">&larr;</a>
+<audio id="backgroundMusic" src="background.mp4" loop preload="auto"></audio>
+<script>
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+const heartBurst = document.getElementById("heartBurst");
+let heartCleanupTimer;
+
+function setEnvelopeOpen(isOpen) {
+  const wasOpen = envelope.classList.contains("is-open");
+  envelope.classList.toggle("is-open", isOpen);
+  letter.setAttribute("aria-hidden", String(!isOpen));
+  envelope.setAttribute("aria-expanded", String(isOpen));
+  envelope.setAttribute("aria-label", isOpen ? "Close letter" : "Open letter");
+
+  if (isOpen && !wasOpen) {
+    window.clearTimeout(heartCleanupTimer);
+    heartBurst.textContent = "";
+    [-72, -50, -28, -8, 14, 36, 58, 78].forEach((drift, index) => {
+      const heart = document.createElement("span");
+      heart.className = "floating-heart";
+      heart.textContent = "♥";
+      heart.style.setProperty("--drift", `${drift}px`);
+      heart.style.setProperty("--delay", `${index * 0.07}s`);
+      heart.style.setProperty("--duration", `${4 + (index % 3) * 0.25}s`);
+      heart.style.setProperty("--rotation", `${index % 2 === 0 ? -25 : 25}deg`);
+      heartBurst.append(heart);
+      heart.addEventListener("animationend", () => heart.remove(), { once: true });
+    });
+    heartCleanupTimer = window.setTimeout(() => {
+      heartBurst.textContent = "";
+    }, 5500);
+  } else if (!isOpen) {
+    window.clearTimeout(heartCleanupTimer);
+    heartBurst.textContent = "";
+  }
+}
+
+envelope.addEventListener("click", event => {
+  if (event.target.closest(".letter")) return;
+  setEnvelopeOpen(!envelope.classList.contains("is-open"));
+});
+envelope.addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    setEnvelopeOpen(!envelope.classList.contains("is-open"));
+  }
+});
+</script>
+<script src="music.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Your Message</title>
+</head>
+<body class="your-message-page">
+<main>
+  <section class="your-message-card" aria-labelledby="message-title">
+    <span class="message-heart" aria-hidden="true">♥</span>
+    <h1 id="message-title">Leave a Message</h1>
+    <p class="message-greeting">Type, save, and download your message in a designed document.</p>
+    <form id="messageForm">
+      <label for="visitorMessage">Your message</label>
+      <textarea id="visitorMessage" name="message" rows="5" maxlength="500" placeholder="Dear ...&#10;Type your message here..." required>Dear </textarea>
+      <button class="send-message-button" type="submit">Save Message</button>
+    </form>
+    <div id="messageActions" class="message-actions" hidden>
+      <button id="showMessage" class="send-message-button" type="button">Show Message</button>
+      <button id="editMessage" class="edit-message-button" type="button">Edit Message</button>
+    </div>
+    <div id="exportActions" class="export-actions" hidden>
+      <p>Download your message as:</p>
+      <div class="export-buttons">
+        <button id="downloadWord" class="export-button word-button" type="button">Word (.doc)</button>
+        <button id="downloadPdf" class="export-button pdf-button" type="button">PDF</button>
+      </div>
+      <p id="exportStatus" class="export-status" aria-live="polite"></p>
+    </div>
+    <div id="messageResult" class="message-result" aria-live="polite" hidden></div>
+  </section>
+</main>
+<a class="home-button" href="home.html" aria-label="Back to Home" title="Back to Home">&larr;</a>
+<audio id="backgroundMusic" src="background.mp4" loop preload="auto"></audio>
+<script src="yourmessage.js"></script>
+<script src="music.js"></script>
+</body>
+</html>

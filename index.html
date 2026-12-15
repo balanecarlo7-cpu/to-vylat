@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Enter Code</title>
+</head>
+<body>
+<div id="gate">
+  <div class="box">
+    <h1>Enter Code</h1>
+    <div class="boxes" id="boxes" aria-label="Code input">
+      <span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+    </div>
+    <p id="hint" aria-live="polite">Hint: our special day (MMDD)</p>
+
+    <div class="pad" id="pad">
+      <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+      <button type="button">4</button><button type="button">5</button><button type="button">6</button>
+      <button type="button">7</button><button type="button">8</button><button type="button">9</button>
+      <button type="button" aria-label="Clear all">C</button><button type="button">0</button><button type="button" aria-label="Delete">⌫</button>
+    </div>
+  </div>
+</div>
+<script>
+const CODE = "1124";
+const boxes = document.querySelectorAll("#boxes span");
+const row = document.getElementById("boxes");
+const hint = document.getElementById("hint");
+let input = "";
+
+function draw() {
+  boxes.forEach((box, i) => {
+    box.textContent = input[i] ?? "♥";
+    box.classList.toggle("filled", i < input.length);
+  });
+}
+
+document.getElementById("pad").addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+
+  const key = button.textContent;
+  row.classList.remove("shake");
+
+  if (key === "C") input = "";
+  else if (key === "⌫") input = input.slice(0, -1);
+  else if (input.length < 4) input += key;
+  draw();
+
+  if (input.length === 4) {
+    if (input === CODE) {
+      hint.textContent = "Unlocked! I love you ♥";
+      window.setTimeout(() => {
+        window.location.href = "home.html";
+      }, 800);
+    } else {
+      hint.textContent = "Wrong code, try again";
+      row.classList.add("shake");
+      input = "";
+      window.setTimeout(draw, 400);
+    }
+  }
+});
+</script>
+</body>
+</html>

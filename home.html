@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>A Bouquet for You</title>
+<style>
+
+</style>
+</head>
+<body class="home-page">
+<main>
+  <h1>Flowers For You</h1>
+  <div class="bouquet" id="bouquet">
+    <div class="wrap"></div>
+    <button class="envelope" id="envelope" aria-label="Open the letter">
+      <span class="home-envelope-front" aria-hidden="true"></span>
+      <span class="home-envelope-seal" aria-hidden="true">♥</span>
+    </button>
+  </div>
+  <div class="letter" id="letter">
+    <h2>For you, love</h2>
+    <div class="letter-options" role="group" aria-label="Letter sections">
+      <a class="letter-tab" href="picture.html">Pictures</a>
+      <a class="letter-tab" href="message.html">Message</a>
+      <a class="letter-tab" href="yourmessage.html">Your Message</a>
+    </div>
+    <button id="close">Close</button>
+  </div>
+</main>
+<audio id="backgroundMusic" src="background.mp4" loop preload="auto"></audio>
+
+<script>
+document.body.classList.add("open");
+const bouquet = document.getElementById("bouquet");
+// [tilt degrees, height px] for each tulip
+[[0,260],[-11,240],[11,240],[-23,215],[23,215],[-6,185],[6,185]].forEach(([tilt, h], i) => {
+  const t = document.createElement("div");
+  t.className = "tulip";
+  t.style.cssText = `left:50%; height:${h}px; --tilt:${tilt}deg; --delay:${i * 0.15}s`;
+  const bloom = document.createElement("span");
+  bloom.className = "bloom";
+  ["left", "center", "right"].forEach(side => {
+    const petal = document.createElement("span");
+    petal.className = `bloom-petal bloom-petal-${side}`;
+    bloom.append(petal);
+  });
+  t.append(bloom);
+  bouquet.prepend(t);
+});
+
+const letter = document.getElementById("letter");
+document.getElementById("envelope").onclick = () => letter.classList.add("show");
+document.getElementById("close").onclick = () => letter.classList.remove("show");
+</script>
+<script src="music.js"></script>
+</body>
+</html>
